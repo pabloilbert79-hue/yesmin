@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Yesmin</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root{
+  --cream:#FDF6F5;
+  --paper:#FCEEF1;
+  --ink:#3A2430;
+  --ink-soft:#7A5B65;
+  --rose-deep:#A83B5C;
+  --rose:#D46E88;
+  --rose-light:#F3B8C7;
+  --rose-pale:#F8DCE3;
+  --gold:#C08A4E;
+  --line:#F2CBD5;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Lora', serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+.wrap{max-width:680px; margin:0 auto; padding:0 28px;}
+
+/* ---------- ROSE SPRIG (signature element) ---------- */
+.sprig{display:block; margin:0 auto;}
+.sprig path{
+  stroke:var(--rose-deep);
+  stroke-width:1.4;
+  fill:none;
+}
+.sprig .petal{fill:var(--rose-light); stroke:var(--rose); stroke-width:0.8;}
+.sprig .center{fill:var(--rose-deep); stroke:none;}
+.sprig .leaf{fill:var(--rose-pale); stroke:var(--rose-deep); stroke-width:0.9;}
+
+.sprig.draw path.stem{
+  stroke-dasharray:200;
+  stroke-dashoffset:200;
+  animation:drawStem 1.4s ease forwards 0.3s;
+}
+.sprig.draw .leaf{
+  opacity:0;
+  animation:bloom 0.6s ease forwards 0.9s;
+}
+.sprig.draw .petal{
+  opacity:0;
+  transform-origin:center;
+  animation:bloom 0.7s ease forwards;
+}
+.sprig.draw .petal:nth-of-type(1){animation-delay:1.2s;}
+.sprig.draw .petal:nth-of-type(2){animation-delay:1.32s;}
+.sprig.draw .petal:nth-of-type(3){animation-delay:1.44s;}
+.sprig.draw .petal:nth-of-type(4){animation-delay:1.56s;}
+.sprig.draw .petal:nth-of-type(5){animation-delay:1.68s;}
+.sprig.draw .center{
+  opacity:0;
+  animation:bloom 0.5s ease forwards 1.8s;
+}
+
+@keyframes drawStem{to{stroke-dashoffset:0;}}
+@keyframes bloom{
+  from{opacity:0; transform:scale(0.3);}
+  to{opacity:1; transform:scale(1);}
+}
+
+.divider{display:flex; justify-content:center; margin:56px 0;}
+.divider .sprig{width:58px; height:58px;}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:92vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 24px;
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--paper) 0%, var(--cream) 65%);
+  position:relative;
+}
+
+.hero .eyebrow{
+  font-family:'Lora', serif;
+  font-size:0.72rem;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--rose-deep);
+  opacity:0.85;
+  margin-bottom:22px;
+}
+
+.hero h1{
+  font-family:'Cormorant Garamond', serif;
+  font-weight:500;
+  font-size:clamp(3.2rem, 11vw, 5.6rem);
+  color:var(--rose-deep);
+  letter-spacing:0.01em;
+  line-height:1;
+}
+
+.hero .sprig-hero{width:150px; height:150px; margin:26px 0 30px;}
+
+.hero .verse{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:clamp(1.15rem, 3vw, 1.4rem);
+  color:var(--ink-soft);
+  max-width:440px;
+  line-height:1.55;
+}
+
+.hero .verse cite{
+  display:block;
+  font-style:normal;
+  font-size:0.75rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-top:14px;
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:36px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:0.65rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  opacity:0.5;
+  animation:floatCue 2.4s ease-in-out infinite;
+}
+@keyframes floatCue{
+  0%,100%{transform:translate(-50%,0);}
+  50%{transform:translate(-50%,8px);}
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible{opacity:1; transform:translateY(0);}
+
+/* ---------- LETTER ---------- */
+.letter-section{padding:70px 0 20px;}
+
+.section-label{
+  font-family:'Lora', serif;
+  font-size:0.72rem;
+  letter-spacing:0.26em;
+  text-transform:uppercase;
+  color:var(--rose-deep);
+  text-align:center;
+  margin-bottom:36px;
+}
+
+.letter p{
+  font-size:1.08rem;
+  color:var(--ink);
+  margin-bottom:22px;
+  text-align:left;
+}
+
+.letter p:first-of-type::first-letter{
+  font-family:'Cormorant Garamond', serif;
+  font-size:3.6rem;
+  font-weight:600;
+  color:var(--rose-deep);
+  float:left;
+  line-height:0.8;
+  padding:6px 10px 0 0;
+}
+
+blockquote{
+  border-left:2px solid var(--rose-light);
+  margin:28px 0 34px;
+  padding:6px 0 6px 24px;
+}
+blockquote p{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.32rem;
+  color:var(--rose-deep);
+  margin-bottom:6px;
+}
+blockquote cite{
+  font-style:normal;
+  font-size:0.75rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+/* ---------- REASONS ---------- */
+.reasons-section{padding:20px 0 70px;}
+
+.reasons-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(1.7rem, 4vw, 2.3rem);
+  font-weight:500;
+  color:var(--rose-deep);
+  text-align:center;
+  margin-bottom:44px;
+}
+
+.reason{
+  display:flex;
+  align-items:flex-start;
+  gap:18px;
+  padding:20px 0;
+  border-top:1px solid var(--line);
+}
+.reason:last-child{border-bottom:1px solid var(--line);}
+
+.reason-icon{flex:none; width:22px; height:22px; margin-top:4px;}
+.reason-icon .petal{fill:var(--rose-light); stroke:var(--rose); stroke-width:0.8;}
+.reason-icon .center{fill:var(--rose-deep); stroke:none;}
+
+.reason p{
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.28rem;
+  color:var(--ink);
+  font-style:italic;
+}
+
+/* ---------- MUSIC ---------- */
+.music-section{padding:20px 0 80px; text-align:center;}
+
+.music-frame{
+  position:relative;
+  max-width:520px;
+  margin:0 auto 22px;
+  border-radius:6px;
+  overflow:hidden;
+  aspect-ratio:16/9;
+  background:var(--ink);
+  box-shadow:0 18px 40px -14px rgba(168,59,92,0.4);
+  border:1px solid var(--line);
+  display:block;
+  text-decoration:none;
+}
+
+.music-frame img{
+  width:100%; height:100%; object-fit:cover;
+  display:block;
+  filter:saturate(0.9) brightness(0.75);
+  transition:filter 0.3s ease, transform 0.4s ease;
+}
+.music-frame:hover img{filter:saturate(1) brightness(0.65); transform:scale(1.03);}
+
+.play-btn{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:62px; height:62px;
+  border-radius:50%;
+  background:rgba(253,246,245,0.92);
+  border:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  transition:transform 0.25s ease, background 0.25s ease;
+}
+.music-frame:hover .play-btn{transform:translate(-50%,-50%) scale(1.06); background:#fff;}
+.play-btn svg{width:20px; height:20px; margin-left:3px;}
+
+.song-title{
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.35rem;
+  font-style:italic;
+  color:var(--rose-deep);
+}
+.song-artist{
+  font-size:0.85rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:4px;
+}
+.music-hint{
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  opacity:0.65;
+  margin-top:14px;
+}
+
+/* ---------- CLOSING ---------- */
+.closing{padding:30px 0 100px; text-align:center;}
+
+.closing .verse{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:clamp(1.2rem, 3.4vw, 1.5rem);
+  color:var(--rose-deep);
+  max-width:480px;
+  margin:0 auto 14px;
+  line-height:1.6;
+}
+.closing cite{
+  display:block;
+  font-style:normal;
+  font-size:0.75rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:50px;
+}
+
+.closing-note{
+  font-family:'Lora', serif;
+  font-size:0.95rem;
+  font-style:italic;
+  color:var(--ink-soft);
+}
+
+@media (max-width:480px){
+  .wrap{padding:0 22px;}
+  .letter p{font-size:1.02rem;}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="eyebrow">Uma carta escrita com cuidado</p>
+  <h1>Yesmin</h1>
+
+  <svg class="sprig sprig-hero draw" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path class="stem" d="M50 98 C50 75 50 60 50 46" />
+    <path class="leaf" d="M50 78 C40 76 34 82 32 90 C42 90 48 86 50 78 Z" />
+    <path class="leaf" d="M50 68 C60 66 66 72 68 80 C58 80 52 76 50 68 Z" />
+    <ellipse class="petal" cx="50" cy="26" rx="16" ry="18"/>
+    <ellipse class="petal" cx="35" cy="34" rx="14" ry="16" transform="rotate(-40 35 34)"/>
+    <ellipse class="petal" cx="65" cy="34" rx="14" ry="16" transform="rotate(40 65 34)"/>
+    <ellipse class="petal" cx="41" cy="18" rx="13" ry="15" transform="rotate(-18 41 18)"/>
+    <ellipse class="petal" cx="59" cy="18" rx="13" ry="15" transform="rotate(18 59 18)"/>
+    <circle class="center" cx="50" cy="26" r="6"/>
+  </svg>
+
+  <p class="verse">"Tudo fez formoso em seu tempo."
+    <cite>Eclesiastes 3:11</cite>
+  </p>
+
+  <span class="scroll-cue">role para ler</span>
+</section>
+
+<main class="wrap">
+
+  <section class="letter-section">
+    <p class="section-label reveal">A carta</p>
+    <div class="letter">
+      <p class="reveal">Há pessoas que Deus coloca em nosso caminho e que nos lembram das Suas boas obras. Ao olhar para você, meu desejo é que tudo aconteça no tempo e na vontade do Senhor, porque está escrito:</p>
+
+      <blockquote class="reveal">
+        <p>"Tudo fez formoso em seu tempo."</p>
+        <cite>Eclesiastes 3:11</cite>
+      </blockquote>
+
+      <p class="reveal">Por isso, guardo meu coração diante de Deus, lembrando que:</p>
+
+      <blockquote class="reveal">
+        <p>"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento; reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas."</p>
+        <cite>Provérbios 3:5-6</cite>
+      </blockquote>
+
+      <p class="reveal">O que mais admiro em você é aquilo que a Palavra valoriza:</p>
+
+      <blockquote class="reveal">
+        <p>"Enganosa é a graça, e vã, a formosura, mas a mulher que teme ao Senhor, essa será louvada."</p>
+        <cite>Provérbios 31:30</cite>
+      </blockquote>
+
+      <p class="reveal">Se um dia o Senhor permitir que nossos caminhos se tornem um só, desejo que nosso relacionamento seja construído sobre este fundamento:</p>
+
+      <blockquote class="reveal">
+        <p>"Se o Senhor não edificar a casa, em vão trabalham os que a edificam."</p>
+        <cite>Salmos 127:1</cite>
+      </blockquote>
+
+      <p class="reveal">E que possamos viver o amor que a Bíblia descreve:</p>
+
+      <blockquote class="reveal">
+        <p>"O amor é paciente, o amor é bondoso. Não inveja, não se vangloria, não se orgulha. Não maltrata, não procura seus interesses, não se ira facilmente, não guarda rancor. O amor tudo sofre, tudo crê, tudo espera, tudo suporta. O amor jamais acaba."</p>
+        <cite>1 Coríntios 13:4-8</cite>
+      </blockquote>
+
+      <p class="reveal">Até que Deus revele Sua vontade, escolho descansar nesta promessa:</p>
+
+      <blockquote class="reveal">
+        <p>"Entrega o teu caminho ao Senhor; confia nele, e o mais ele fará."</p>
+        <cite>Salmos 37:5</cite>
+      </blockquote>
+
+      <p class="reveal">Minha oração é que Cristo continue sendo o centro da sua vida e, se for da vontade dEle, também da nossa história.</p>
+    </div>
+  </section>
+
+  <div class="divider reveal">
+    <svg class="sprig" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="stem" d="M50 98 C50 75 50 60 50 46" style="stroke-dashoffset:0;"/>
+      <path class="leaf" d="M50 78 C40 76 34 82 32 90 C42 90 48 86 50 78 Z" style="opacity:1;"/>
+      <path class="leaf" d="M50 68 C60 66 66 72 68 80 C58 80 52 76 50 68 Z" style="opacity:1;"/>
+      <ellipse class="petal" cx="50" cy="26" rx="16" ry="18" style="opacity:1; transform:none;"/>
+      <ellipse class="petal" cx="35" cy="34" rx="14" ry="16" transform="rotate(-40 35 34)" style="opacity:1;"/>
+      <ellipse class="petal" cx="65" cy="34" rx="14" ry="16" transform="rotate(40 65 34)" style="opacity:1;"/>
+      <ellipse class="petal" cx="41" cy="18" rx="13" ry="15" transform="rotate(-18 41 18)" style="opacity:1;"/>
+      <ellipse class="petal" cx="59" cy="18" rx="13" ry="15" transform="rotate(18 59 18)" style="opacity:1;"/>
+      <circle class="center" cx="50" cy="26" r="6" style="opacity:1;"/>
+    </svg>
+  </div>
+
+  <section class="reasons-section">
+    <p class="reasons-title reveal">O que vejo em você</p>
+
+    <div class="reason reveal">
+      <svg class="reason-icon" viewBox="0 0 22 22"><circle class="petal" cx="11" cy="11" r="4" transform="rotate(0 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(72 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(144 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(216 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(288 11 11) translate(0,-4)"/><circle class="center" cx="11" cy="11" r="2.4"/></svg>
+      <p>É lembrança viva das boas obras de Deus no meu caminho.</p>
+    </div>
+    <div class="reason reveal">
+      <svg class="reason-icon" viewBox="0 0 22 22"><circle class="petal" cx="11" cy="11" r="4" transform="rotate(0 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(72 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(144 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(216 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(288 11 11) translate(0,-4)"/><circle class="center" cx="11" cy="11" r="2.4"/></svg>
+      <p>Teme ao Senhor mais do que busca a formosura passageira.</p>
+    </div>
+    <div class="reason reveal">
+      <svg class="reason-icon" viewBox="0 0 22 22"><circle class="petal" cx="11" cy="11" r="4" transform="rotate(0 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(72 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(144 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(216 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(288 11 11) translate(0,-4)"/><circle class="center" cx="11" cy="11" r="2.4"/></svg>
+      <p>Vive um amor paciente e bondoso, que tudo espera.</p>
+    </div>
+    <div class="reason reveal">
+      <svg class="reason-icon" viewBox="0 0 22 22"><circle class="petal" cx="11" cy="11" r="4" transform="rotate(0 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(72 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(144 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(216 11 11) translate(0,-4)"/><circle class="petal" cx="11" cy="11" r="4" transform="rotate(288 11 11) translate(0,-4)"/><circle class="center" cx="11" cy="11" r="2.4"/></svg>
+      <p>Confia no tempo de Deus, sem pressa e sem medo.</p>
+    </div>
+  </section>
+
+  <div class="divider reveal">
+    <svg class="sprig" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="stem" d="M50 98 C50 75 50 60 50 46" style="stroke-dashoffset:0;"/>
+      <path class="leaf" d="M50 78 C40 76 34 82 32 90 C42 90 48 86 50 78 Z" style="opacity:1;"/>
+      <path class="leaf" d="M50 68 C60 66 66 72 68 80 C58 80 52 76 50 68 Z" style="opacity:1;"/>
+      <ellipse class="petal" cx="50" cy="26" rx="16" ry="18" style="opacity:1; transform:none;"/>
+      <ellipse class="petal" cx="35" cy="34" rx="14" ry="16" transform="rotate(-40 35 34)" style="opacity:1;"/>
+      <ellipse class="petal" cx="65" cy="34" rx="14" ry="16" transform="rotate(40 65 34)" style="opacity:1;"/>
+      <ellipse class="petal" cx="41" cy="18" rx="13" ry="15" transform="rotate(-18 41 18)" style="opacity:1;"/>
+      <ellipse class="petal" cx="59" cy="18" rx="13" ry="15" transform="rotate(18 59 18)" style="opacity:1;"/>
+      <circle class="center" cx="50" cy="26" r="6" style="opacity:1;"/>
+    </svg>
+  </div>
+
+  <section class="music-section">
+    <p class="section-label reveal">Uma canção em sua homenagem</p>
+    <a class="music-frame reveal" href="https://www.youtube.com/watch?v=vCPCfvXjXIs" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Tantos Mares no YouTube">
+      <img src="https://img.youtube.com/vi/vCPCfvXjXIs/hqdefault.jpg" alt="Capa do vídeo Tantos Mares - Pedro Valença">
+      <span class="play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#A83B5C"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+    </a>
+    <p class="song-title reveal">Tantos Mares</p>
+    <p class="song-artist reveal">Pedro Valença</p>
+    <p class="music-hint reveal">toque para ouvir no YouTube</p>
+  </section>
+
+  <section class="closing">
+    <p class="verse reveal">"Entrega o teu caminho ao Senhor; confia nele, e o mais ele fará."</p>
+    <cite class="reveal">Salmos 37:5</cite>
+    <p class="closing-note reveal">com carinho, e em oração por você. 🌸</p>
+  </section>
+
+</main>
+
+<script>
+const items = document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+  items.forEach(el=>io.observe(el));
+} else {
+  items.forEach(el=>el.classList.add('visible'));
+}
+</script>
+
+</body>
+</html>
